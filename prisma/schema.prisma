@@ -1,0 +1,54 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Document {
+  id        Int      @id @default(autoincrement())
+  title     String
+  category  String
+  tags      String   @default("[]")
+  filePath  String
+  fileName  String
+  fileSize  Int
+  mimeType  String   @default("")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Project {
+  id          Int       @id @default(autoincrement())
+  title       String
+  owner       String
+  status      String    @default("PLANNED")
+  dueDate     DateTime?
+  description String?
+  notes       String?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model Schedule {
+  id        Int       @id @default(autoincrement())
+  title     String
+  startDate DateTime
+  endDate   DateTime?
+  category  String    @default("기타")
+  note      String?
+  allDay    Boolean   @default(true)
+  createdAt DateTime  @default(now())
+}
+
+model Reference {
+  id          Int      @id @default(autoincrement())
+  title       String
+  url         String
+  description String?
+  tags        String   @default("[]")
+  category    String   @default("기타")
+  createdAt   DateTime @default(now())
+}
